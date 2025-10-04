@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PUMPK MiniApp v2</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">PUMPK</div>
+      <div class="user" id="tg-username"></div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-top"><span>🍙</span><b>Hunger</b><em id="val-hunger">60%</em></div>
+        <div class="meter"><div id="bar-hunger" class="fill"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>🎈</span><b>Fun</b><em id="val-fun">75%</em></div>
+        <div class="meter"><div id="bar-fun" class="fill y"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>🔋</span><b>Energy</b><em id="val-energy">90%</em></div>
+        <div class="meter"><div id="bar-energy" class="fill c"></div></div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <img src="./assets/character.svg" class="character" alt="Pumpk character" />
+    </section>
+
+    <section class="actions">
+      <button id="btn-feed">🥗 Feed</button>
+      <button id="btn-play">🧸 Play</button>
+      <button id="btn-rest">😴 Rest</button>
+      <button id="btn-ai">🤖 AI Chat</button>
+    </section>
+
+    <footer class="foot">
+      <button id="btn-reset" class="ghost">Reset</button>
+      <span class="muted">v2 • portrait • Gemini-ready</span>
+    </footer>
+  </div>
+
+  <!-- AI Drawer -->
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-bar">
+      <strong>Talk to Pumpk</strong>
+      <button id="drawer-close">✕</button>
+    </div>
+    <div id="chat" class="chat"></div>
+    <form id="prompt-form" class="prompt">
+      <input id="prompt-input" placeholder="Type a message..." autocomplete="off" />
+      <button id="prompt-send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
